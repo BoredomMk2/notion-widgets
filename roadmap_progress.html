@@ -1,0 +1,15 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>Roadmap Progress</title>
+<style>
+body{margin:0;display:grid;place-items:center;height:100vh;background:#0f1226;color:#eaf2ff;font-family:sans-serif}
+.ring{width:200px;height:200px;border-radius:50%;display:grid;place-items:center;position:relative;background:conic-gradient(#7c3aed var(--pct,0%),#243070 0)}
+.ring::after{content:"";position:absolute;inset:12px;background:#0f1226;border-radius:50%}
+.value{position:absolute;font-size:36px;font-weight:bold}
+.sub{margin-top:10px;color:#9aa4c7;text-align:center;font-size:13px}
+</style></head><body>
+<div><div class="ring" id="ring"><div class="value" id="val">0%</div></div><div class="sub" id="sub"></div></div>
+<script>
+const p=new URLSearchParams(location.search);
+const d=parseInt(p.get('done')||'3'),t=parseInt(p.get('total')||'10');const pct=t?Math.round((d/t)*100):0;
+document.getElementById('ring').style.setProperty('--pct',pct+'%');document.getElementById('val').textContent=pct+'%';
+document.getElementById('sub').textContent=`${d} of ${t} milestones complete`;
+</script></body></html>

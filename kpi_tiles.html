@@ -1,0 +1,29 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>KPI Tiles</title>
+<style>
+body{margin:0;font-family:sans-serif;background:#0b0e1c;color:#eaf2ff}
+.wrap{max-width:900px;margin:20px auto;padding:20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+.card{background:#171a39;padding:16px;border-radius:12px}
+.title{font-size:14px;color:#9aa4c7;text-transform:uppercase}
+.big{font-size:28px;font-weight:bold}
+.bar{height:8px;border-radius:5px;background:#2a2f5b;overflow:hidden;margin-top:6px}
+.bar>div{height:100%;background:linear-gradient(90deg,#6ee7ff,#9b87f5);width:0%}
+</style></head><body>
+<div class="wrap"><h1 style="color:#6ee7ff">Options Cockpit KPIs</h1>
+<div class="grid">
+  <div class="card"><div class="title">Win Rate</div><div class="big" id="winVal">--%</div></div>
+  <div class="card"><div class="title">Average R</div><div class="big" id="avgRVal">--</div></div>
+  <div class="card"><div class="title">Expectancy</div><div class="big" id="expVal">--</div></div>
+  <div class="card"><div class="title">Risk Used</div><div class="big" id="riskVal">--</div><div class="bar"><div id="riskBar"></div></div></div>
+  <div class="card"><div class="title">Roadmap</div><div class="big" id="done">--/--</div><div class="bar"><div id="progBar"></div></div></div>
+</div></div>
+<script>
+const p=new URLSearchParams(location.search);
+const win=p.get('winRate')||'52';document.getElementById('winVal').textContent=win+'%';
+const avgR=p.get('avgR')||'0.35';document.getElementById('avgRVal').textContent=(avgR>=0?'+':'')+avgR+'R';
+const exp=p.get('expectancy')||'0.2';document.getElementById('expVal').textContent=(exp>=0?'+':'')+exp+'R';
+const risk=p.get('riskUsedR')||'1.0';document.getElementById('riskVal').textContent=risk+'/5R';
+document.getElementById('riskBar').style.width=Math.min(100,(risk/5)*100)+'%';
+const done=p.get('done')||'3',total=p.get('total')||'10';document.getElementById('done').textContent=done+'/'+total;
+document.getElementById('progBar').style.width=Math.min(100,(done/total)*100)+'%';
+</script></body></html>
